@@ -21,7 +21,7 @@ from discord import app_commands
 import os
 
 TOKEN = os.getenv("TOKEN")
-YOUR_ID = 1556450805694079056
+YOUR_ID = 1552713394937798754
 GUILD_ID = 1555302369804292217
 
 intents = discord.Intents.default()
