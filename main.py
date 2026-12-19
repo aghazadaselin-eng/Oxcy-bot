@@ -74,8 +74,5 @@ async def oxcyreact(interaction: discord.Interaction, message_link: str, emoji: 
     except:
         await interaction.response.send_message("couldn't react :( make sure the link is from THIS channel", ephemeral=True)
 
-@bot.event
-async def on_ready():
-    
-  print("TOKEN CHECK:", len(TOKEN) if TOKEN else "NO TOKEN FOUND")
-bot.run("TOKEN")
+print("TOKEN CHECK:", len(TOKEN) if TOKEN else "NO TOKEN FOUND")
+bot.run(TOKEN)
