@@ -76,6 +76,6 @@ async def oxcyreact(interaction: discord.Interaction, message_link: str, emoji: 
 
 @bot.event
 async def on_ready():
-    print(f"Logged in as {bot.user} - Oxcy is online!")
-print("TOKEN CHECK:", len(TOKEN) if TOKEN else "NO TOKEN FOUND")
+    
+  print("TOKEN CHECK:", len(TOKEN) if TOKEN else "NO TOKEN FOUND")
 bot.run("TOKEN")
