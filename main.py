@@ -20,7 +20,7 @@ import discord
 from discord import app_commands
 import os
 
-TOKEN = os.getenv"1MTU4Mzg2NTI0ODcwMjUzNzc3MA.GZvnop.TKawF8uvhIo5b_UbXUoJqTUSlRO5M9yBYqx3Mg"
+TOKEN = os.getenv("TOKEN")
 YOUR_ID = 1556450805694079056
 GUILD_ID = 1555302369804292217
 
