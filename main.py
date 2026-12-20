@@ -29,7 +29,6 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 class OxcyBot(discord.Client):
-class OxcyBot(discord.Client):
     def __init__(self):
         super().__init__(intents=intents)
         self.tree = app_commands.CommandTree(self)
