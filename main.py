@@ -48,6 +48,11 @@ async def oxcy(interaction: discord.Interaction, message: str):
     if interaction.user.id != YOUR_ID:
         await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
         return
+
+    if interaction.guild is None:
+        await interaction.response.send_message(message)
+        return
+
     await interaction.response.send_message("message sent!", ephemeral=True)
     await interaction.channel.send(message)
 
