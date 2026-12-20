@@ -46,25 +46,25 @@ bot = OxcyBot()
 @bot.tree.command(name="oxcy", description="Send a message as Oxcy")
 async def oxcy(interaction: discord.Interaction, message: str):
     if interaction.user.id != YOUR_ID:
-        await interaction.response.send_message("only Oxcy's owner can use this!", ephemeral=True)
+        await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
         return
-    await interaction.response.send_message("sent!", ephemeral=True)
+    await interaction.response.send_message("message sent!", ephemeral=True)
     await interaction.channel.send(message)
 
 # --- COMMAND 2 ---
 @bot.tree.command(name="oxcyreply", description="Reply as Oxcy to someone")
 async def oxcyreply(interaction: discord.Interaction, message: str, reply_to: discord.Member):
     if interaction.user.id != YOUR_ID:
-        await interaction.response.send_message("only Oxcy's owner can use this!", ephemeral=True)
+        await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
         return
-    await interaction.response.send_message("sent!", ephemeral=True)
-    await interaction.channel.send(f"{reply_to.mention} {message}")
+    await interaction.response.send_message("reply sent!", ephemeral=True)
+    await reply_to.reply(message)
 
 # --- COMMAND 3 ---
 @bot.tree.command(name="oxcyreact", description="React as Oxcy to a message")
 async def oxcyreact(interaction: discord.Interaction, message_link: str, emoji: str):
     if interaction.user.id != YOUR_ID:
-        await interaction.response.send_message("only Oxcy's owner can use this!", ephemeral=True)
+        await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
         return
     try:
         message_id = int(message_link.split("/")[-1])
