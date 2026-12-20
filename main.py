@@ -65,7 +65,7 @@ async def oxcyreply(interaction: discord.Interaction, message: str, message_id: 
     except:
         return
 
-    await msg.reply(message, mention_author=False)
+    await msg.reply(message)
 
 # --- COMMAND 3 ---
 @bot.tree.command(name="oxcyreact", description="React as Oxcy to a message")
