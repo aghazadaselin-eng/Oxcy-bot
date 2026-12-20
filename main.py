@@ -39,6 +39,8 @@ class OxcyBot(discord.Client):
         self.tree.copy_global_to(guild=guild)
         await self.tree.sync(guild=guild)  # guild - for server, instant
         print("Oxcy commands synced!")
+
+bot = OxcyBot()
         
 # --- COMMAND 1 ---
 @bot.tree.command(name="oxcy", description="Send a message as Oxcy")
