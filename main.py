@@ -29,24 +29,18 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 class OxcyBot(discord.Client):
+class OxcyBot(discord.Client):
     def __init__(self):
         super().__init__(intents=intents)
         self.tree = app_commands.CommandTree(self)
 
     async def setup_hook(self):
         guild = discord.Object(id=GUILD_ID)
-        self.tree.clear_commands(guild=guild)
-        await self.tree.sync(guild=guild)
+        await self.tree.sync()  # global - for DMs / GDMs / apps
         self.tree.copy_global_to(guild=guild)
-        await self.tree.sync(guild=guild)
+        await self.tree.sync(guild=guild)  # guild - for server, instant
         print("Oxcy commands synced!")
-        async def setup_hook(self):
-    guild = discord.Object(id=GUILD_ID)
-    await self.tree.sync(guild=guild)
-    await self.tree.sync()  # <-- THIS is the DM one
-
-bot = OxcyBot()
-
+        
 # --- COMMAND 1 ---
 @bot.tree.command(name="oxcy", description="Send a message as Oxcy")
 async def oxcy(interaction: discord.Interaction, message: str):
