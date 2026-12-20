@@ -52,13 +52,20 @@ async def oxcy(interaction: discord.Interaction, message: str):
     await interaction.channel.send(message)
 
 # --- COMMAND 2 ---
-@bot.tree.command(name="oxcyreply", description="Reply as Oxcy to someone")
-async def oxcyreply(interaction: discord.Interaction, message: str, reply_to: discord.Member):
+@bot.tree.command(name="oxcyreply", description="Reply as Oxcy to a message")
+async def oxcyreply(interaction: discord.Interaction, message: str, message_id: str):
     if interaction.user.id != YOUR_ID:
         await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
         return
+    
     await interaction.response.send_message("reply sent!", ephemeral=True)
-    await reply_to.reply(message)
+
+    try:
+        msg = await interaction.channel.fetch_message(int(message_id))
+    except:
+        return
+
+    await msg.reply(message, mention_author=False)
 
 # --- COMMAND 3 ---
 @bot.tree.command(name="oxcyreact", description="React as Oxcy to a message")
