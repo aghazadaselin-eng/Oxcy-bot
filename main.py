@@ -108,7 +108,7 @@ async def oxcyreact(interaction: discord.Interaction, message_link: str, emoji: 
     except:
         await interaction.response.send_message("couldn't react :( make sure the link is right", ephemeral=True)
 
-# ========== OXYMOD STUFF BELOW ==========
+# ========== OXCYMOD STUFF ==========
 
 warns = {}
 sniped_deleted = {}
@@ -238,22 +238,26 @@ async def warns_cmd(ctx, member: discord.Member = None):
 
 @bot.command(name="timezone", aliases=["tz"])
 async def timezone_cmd(ctx, arg: str = None):
-    target = ctx.author
-    if ctx.message.mentions:
-        target = ctx.message.mentions[0]
+    # Ignore Oxcy herself in mentions - she is the prefix
+    others = [m for m in ctx.message.mentions if m.id != bot.user.id]
+
+    if others:
+        target = others[0]
         tz_name = user_timezones.get(target.id)
         if not tz_name:
             return await ctx.send(f"{target.mention} hasn't set their timezone yet.")
         now = datetime.now(ZoneInfo(tz_name))
         e = discord.Embed(title=f"Timezone for: {target}", description=f"{now.strftime('%H:%M:%S - %d %b %Y')} ({tz_name})", color=0x2b2d31)
         return await ctx.send(embed=e)
+
     if arg is None:
         tz_name = user_timezones.get(ctx.author.id)
         if not tz_name:
-            return await ctx.send("You haven't set your timezone yet, do: `@Oxcy timezone your timezone`")
+            return await ctx.send("You haven't set your timezone yet, do: `@Oxcy timezone Asia/Baku`")
         now = datetime.now(ZoneInfo(tz_name))
         e = discord.Embed(title=f"Timezone for: {ctx.author}", description=f"{now.strftime('%H:%M:%S - %d %b %Y')} ({tz_name})", color=0x2b2d31)
         return await ctx.send(embed=e)
+
     try:
         ZoneInfo(arg)
     except Exception:
@@ -261,7 +265,7 @@ async def timezone_cmd(ctx, arg: str = None):
     user_timezones[ctx.author.id] = arg
     now = datetime.now(ZoneInfo(arg))
     e = discord.Embed(title=f"Timezone for: {ctx.author}", description=f"{now.strftime('%H:%M:%S - %d %b %Y')} ({arg})", color=0x2b2d31)
-    await ctx.send(embed=e)
+    await ctx.send(embed=e)"Timezone for: {ctx.author}",
 
 # --- SNIPE ---
 
