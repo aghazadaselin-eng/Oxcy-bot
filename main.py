@@ -238,7 +238,6 @@ async def warns_cmd(ctx, member: discord.Member = None):
 
 @bot.command(name="timezone", aliases=["tz"])
 async def timezone_cmd(ctx, arg: str = None):
-    # Ignore Oxcy herself in mentions - she is the prefix
     others = [m for m in ctx.message.mentions if m.id != bot.user.id]
 
     if others:
@@ -265,7 +264,7 @@ async def timezone_cmd(ctx, arg: str = None):
     user_timezones[ctx.author.id] = arg
     now = datetime.now(ZoneInfo(arg))
     e = discord.Embed(title=f"Timezone for: {ctx.author}", description=f"{now.strftime('%H:%M:%S - %d %b %Y')} ({arg})", color=0x2b2d31)
-    await ctx.send(embed=e)"Timezone for: {ctx.author}",
+    await ctx.send(embed=e)
 
 # --- SNIPE ---
 
