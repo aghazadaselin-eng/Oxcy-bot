@@ -45,7 +45,6 @@ class OxcyBot(commands.Bot):
 
     async def setup_hook(self):
         guild = discord.Object(id=GUILD_ID)
-        await self.tree.sync()
         self.tree.copy_global_to(guild=guild)
         await self.tree.sync(guild=guild)
         print("Oxcy commands synced!")
@@ -59,8 +58,8 @@ bot = OxcyBot()
 @app_commands.allowed_installs(guilds=True, users=True)
 @bot.tree.command(name="oxcy", description="Send a message as Oxcy")
 async def oxcy(interaction: discord.Interaction, message: str):
-    if interaction.user.id != YOUR_ID:
-        await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
+    if interaction.guild_id != GUILD_ID:
+        await interaction.response.send_message("Oxcy's commands only work in .gg/kissland server!", ephemeral=True)
         return
     if interaction.guild is None:
         await interaction.response.send_message(message)
