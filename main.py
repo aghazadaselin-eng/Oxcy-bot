@@ -25,7 +25,6 @@ def keep_alive():
 keep_alive()
 
 TOKEN = os.getenv("TOKEN")
-YOUR_ID = 1552713394937798754
 GUILD_ID = 1555302369804292217
 
 intents = discord.Intents.default()
@@ -51,7 +50,7 @@ class OxcyBot(commands.Bot):
 
 bot = OxcyBot()
 
-# ========== OXY SLASH COMMANDS (original, untouched) ==========
+# ========== OXY SLASH COMMANDS ==========
 
 # --- COMMAND 1 ---
 @app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
@@ -59,10 +58,7 @@ bot = OxcyBot()
 @bot.tree.command(name="oxcy", description="Send a message as Oxcy")
 async def oxcy(interaction: discord.Interaction, message: str):
     if interaction.guild_id != GUILD_ID:
-        await interaction.response.send_message("Oxcy's commands only work in .gg/kissland server!", ephemeral=True)
-        return
-    if interaction.guild is None:
-        await interaction.response.send_message(message)
+        await interaction.response.send_message("Oxcy's commands only work in .gg/kissland!", ephemeral=True)
         return
     await interaction.response.send_message("message sent!", ephemeral=True)
     await interaction.channel.send(message)
@@ -72,8 +68,8 @@ async def oxcy(interaction: discord.Interaction, message: str):
 @app_commands.allowed_installs(guilds=True, users=True)
 @bot.tree.command(name="oxcyreply", description="Reply as Oxcy to a message")
 async def oxcyreply(interaction: discord.Interaction, message: str, message_link: str):
-    if interaction.user.id != YOUR_ID:
-        await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
+    if interaction.guild_id != GUILD_ID:
+        await interaction.response.send_message("Oxcy's commands only work in .gg/kissland!", ephemeral=True)
         return
     await interaction.response.defer(ephemeral=True)
     try:
@@ -83,7 +79,7 @@ async def oxcyreply(interaction: discord.Interaction, message: str, message_link
         channel = interaction.client.get_channel(channel_id) or await interaction.client.fetch_channel(channel_id)
         msg = await channel.fetch_message(message_id)
     except:
-        await interaction.followup.send("couldn't find that message :(", ephemeral=True)
+        await interaction.followup.send("couldn't find that message!", ephemeral=True)
         return
     await msg.reply(message)
     await interaction.followup.send("reply sent!", ephemeral=True)
@@ -93,8 +89,8 @@ async def oxcyreply(interaction: discord.Interaction, message: str, message_link
 @app_commands.allowed_installs(guilds=True, users=True)
 @bot.tree.command(name="oxcyreact", description="React as Oxcy to a message")
 async def oxcyreact(interaction: discord.Interaction, message_link: str, emoji: str):
-    if interaction.user.id != YOUR_ID:
-        await interaction.response.send_message("only Selin can use this command.", ephemeral=True)
+    if interaction.guild_id != GUILD_ID:
+        await interaction.response.send_message("Oxcy's commands only work in .gg/kissland!", ephemeral=True)
         return
     try:
         parts = message_link.strip().split("/")
